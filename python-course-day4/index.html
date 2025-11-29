@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprende Python - Día 4: Proyecto Final">
+    <meta name="keywords" content="python, curso, programación, proyectos, calculadora, juego">
+    <meta name="author" content="Curso Python">
+
+    <title>🐍 Python Día 4 - Proyecto Final</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles - Shared from Day 1 -->
+    <link rel="stylesheet" href="../python-course-day1/styles.css">
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🐍</span>
+                    <span class="badge-text">Día 4</span>
+                </div>
+                <h1 class="hero-title">Proyecto Final</h1>
+                <p class="hero-subtitle">Pon en práctica todo lo que has aprendido con proyectos completos</p>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value">2.5 hrs</div>
+                        <div class="stat-label">Duración</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚀</div>
+                        <div class="stat-value">2 proyectos</div>
+                        <div class="stat-label">Completos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💻</div>
+                        <div class="stat-value">200+ líneas</div>
+                        <div class="stat-label">De código</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value">Todos</div>
+                        <div class="stat-label">Los conceptos</div>
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="scrollToSection('proyectos')">
+                        <span>🚀</span> Ver Proyectos
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='../python-course-day3/index.html'">
+                        <span>⬅️</span> Volver al Día 3
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-tracker" id="progressTracker">
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% completado</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">🐍 Python Día 4</div>
+            <div class="nav-links">
+                <a href="#intro" class="nav-link">Introducción</a>
+                <a href="#proyectos" class="nav-link">Proyectos</a>
+                <a href="#mejoras" class="nav-link">Mejoras</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Introduction Section -->
+        <section id="intro" class="section section-objectives">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">🎯</span>
+                    <h2 class="section-title">¡Felicidades!</h2>
+                    <p class="section-subtitle">Has llegado al proyecto final. Es hora de demostrar lo que has
+                        aprendido.</p>
+                </div>
+
+                <div class="info-box info-success" style="max-width: 800px; margin: 2rem auto;">
+                    <div class="info-icon">🎉</div>
+                    <div class="info-content">
+                        <strong>¿Qué harás en este día?</strong>
+                        <p>Desarrollarás 2 proyectos completos que integran todos los conceptos vistos:</p>
+                        <ul>
+                            <li>✅ Variables y tipos de datos</li>
+                            <li>✅ Operadores y expresiones</li>
+                            <li>✅ Estructuras de control (if, for, while)</li>
+                            <li>✅ Funciones y modularización</li>
+                            <li>✅ Módulos de Python (random, etc.)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="split-content" style="margin-top: 2rem;">
+                    <div class="split-item">
+                        <h3 style="text-align: center; color: var(--primary-light); margin-bottom: 1rem;">📋 Conceptos
+                            Aplicados</h3>
+                        <ul style="color: var(--text-secondary); line-height: 1.8;">
+                            <li>Funciones reutilizables</li>
+                            <li>Bucles while con condiciones</li>
+                            <li>Condicionales if/elif/else</li>
+                            <li>Input y validación de datos</li>
+                            <li>Manejo de errores básico</li>
+                            <li>Uso de módulos (random)</li>
+                        </ul>
+                    </div>
+
+                    <div class="split-item">
+                        <h3 style="text-align: center; color: var(--primary-light); margin-bottom: 1rem;">💡 Cómo
+                            Abordar</h3>
+                        <ol style="color: var(--text-secondary); line-height: 1.8;">
+                            <li>Lee la descripción del proyecto</li>
+                            <li>Revisa el código cuidadosamente</li>
+                            <li>Entiende cada función</li>
+                            <li>Copia y ejecuta el código</li>
+                            <li>Experimenta con modificaciones</li>
+                            <li>Añade mejoras propias</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="proyectos" class="section section-theory">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">🚀</span>
+                    <h2 class="section-title">Proyectos</h2>
+                    <p class="section-subtitle">Dos proyectos completos y funcionalesDescarga y ejecuta estos programas
+                        en tu computadora</p>
+                </div>
+
+                <!-- Project 1: Calculator -->
+                <div class="theory-block">
+                    <div class="theory-header">
+                        <h3>🧮 Proyecto 1: Calculadora Interactiva</h3>
+                    </div>
+                    <div class="theory-content">
+                        <p>Una calculadora con menú que permite realizar operaciones matemáticas básicas de forma
+                            interactiva.</p>
+
+                        <div class="info-box info-success">
+                            <div class="info-icon">✨</div>
+                            <div class="info-content">
+                                <strong>Funcionalidades:</strong>
+                                <ul>
+                                    <li>Menú interactivo con 4 operaciones</li>
+                                    <li>Validación de entrada del usuario</li>
+                                    <li>Manejo de división por cero</li>
+                                    <li>Bucle continuo hasta que el usuario decida salir</li>
+                                    <li>Mensajes claros y amigables</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h4>📋 Conceptos aplicados:</h4>
+                        <div class="day-topics" style="margin-bottom: 1.5rem;">
+                            <span class="topic-tag">Funciones</span>
+                            <span class="topic-tag">Bucle while</span>
+                            <span class="topic-tag">if/elif/else</span>
+                            <span class="topic-tag">Input/Output</span>
+                            <span class="topic-tag">Try/Except</span>
+                        </div>
+
+                        <h4>💻 Código completo:</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-lang">Python - calculadora.py</span>
+                                <button class="btn-copy" onclick="copyCode(this)">📋 Copiar</button>
+                            </div>
+                            <pre><code># 🧮 CALCULADORA INTERACTIVA
+# Proyecto Final - Día 4
+
+def sumar(a, b):
+    """Suma dos números"""
+    return a + b
+
+def restar(a, b):
+    """Resta dos números"""
+    return a - b
+
+def multiplicar(a, b):
+    """Multiplica dos números"""
+    return a * b
+
+def dividir(a, b):
+    """Divide dos números con manejo de división por cero"""
+    if b == 0:
+        return "Error: No se puede dividir por cero"
+    return a / b
+
+def mostrar_menu():
+    """Muestra el menú de opciones"""
+    print("\n" + "="*40)
+    print("    🧮 CALCULADORA INTERACTIVA 🧮")
+    print("="*40)
+    print("1. ➕ Sumar")
+    print("2. ➖ Restar")
+    print("3. ✖️  Multiplicar")
+    print("4. ➗ Dividir")
+    print("5. ❌ Salir")
+    print("="*40)
+
+def obtener_numeros():
+    """Solicita y válida dos números del usuario"""
+    while True:
+        try:
+            num1 = float(input("\nIngresa el primer número: "))
+            num2 = float(input("Ingresa el segundo número: "))
+            return num1, num2
+        except ValueError:
+            print("❌ Error: Por favor ingresa números válidos")
+
+def calculadora():
+    """Función principal de la calculadora"""
+    print("\n¡Bienvenido a la Calculadora Interactiva! 🎉\n")
+    
+    while True:
+        mostrar_menu()
+        
+        opcion = input("\nSelecciona una opción (1-5): ")
+        
+        if opcion == "5":
+            print("\n👋 ¡Gracias por usar la calculadora! Hasta pronto.")
+            break
+        
+        if opcion not in ["1", "2", "3", "4"]:
+            print("❌ Opción no válida. Intenta de nuevo.")
+            continue
+        
+        num1, num2 = obtener_numeros()
+        
+        if opcion == "1":
+            resultado = sumar(num1, num2)
+            operacion = "+"
+        elif opcion == "2":
+            resultado = restar(num1, num2)
+            operacion = "-"
+        elif opcion == "3":
+            resultado = multiplicar(num1, num2)
+            operacion = "×"
+        elif opcion == "4":
+            resultado = dividir(num1, num2)
+            operacion = "÷"
+        
+        print(f"\n✅ Resultado: {num1} {operacion} {num2} = {resultado}")
+        input("\nPresiona Enter para continuar...")
+
+# Ejecutar la calculadora
+if __name__ == "__main__":
+    calculadora()</code></pre>
+                        </div>
+
+                        <div class="info-box info-warning">
+                            <div class="info-icon">🎨</div>
+                            <div class="info-content">
+                                <strong>Mejoras sugeridas:</strong>
+                                <ul>
+                                    <li>Agregar más operaciones (potencia, raíz cuadrada, módulo)</li>
+                                    <li>Guardar historial de operaciones</li>
+                                    <li>Modo científico con funciones trigonométricas</li>
+                                    <li>Permitir operaciones con más de 2 números</li>
+                                    <li>Guardar resultados en un archivo</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="markProjectComplete(1)" style="margin-top: 1rem;">
+                            <span>✅</span> Marcar como Completado
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2: Guessing Game -->
+                <div class="theory-block">
+                    <div class="theory-header">
+                        <h3>🎮 Proyecto 2: Juego de Adivinar el Número</h3>
+                    </div>
+                    <div class="theory-content">
+                        <p>Un juego interactivo donde el jugador debe adivinar un número secreto generado
+                            aleatoriamente. El juego da pistas si el número es mayor o menor.</p>
+
+                        <div class="info-box info-success">
+                            <div class="info-icon">🎯</div>
+                            <div class="info-content">
+                                <strong>Funcionalidades:</strong>
+                                <ul>
+                                    <li>Generación de número aleatorio</li>
+                                    <li>Contador de intentos</li>
+                                    <li>Pistas inteligentes (mayor/menor/cerca)</li>
+                                    <li>Diferentes niveles de dificultad</li>
+                                    <li>Opción de jugar de nuevo</li>
+                                    <li>Sistema de puntuación</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h4>📋 Conceptos aplicados:</h4>
+                        <div class="day-topics" style="margin-bottom: 1.5rem;">
+                            <span class="topic-tag">random module</span>
+                            <span class="topic-tag">Bucle while</span>
+                            <span class="topic-tag">Condicionales</span>
+                            <span class="topic-tag">Funciones</span>
+                            <span class="topic-tag">Validación</span>
+                        </div>
+
+                        <h4>💻 Código completo:</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-lang">Python - adivina_numero.py</span>
+                                <button class="btn-copy" onclick="copyCode(this)">📋 Copiar</button>
+                            </div>
+                            <pre><code># 🎮 JUEGO DE ADIVINAR EL NÚMERO
+# Proyecto Final - Día 4
+
+import random
+
+def mostrar_bienvenida():
+    """Muestra el mensaje de bienvenida"""
+    print("\n" + "="*50)
+    print("  🎮 ¡BIENVENIDO AL JUEGO DE ADIVINAR EL NÚMERO! 🎮")
+    print("="*50)
+    print("\nTu misión: Adivinar el número secreto")
+    print("Recibirás pistas para encontrarlo. ¡Buena suerte! 🍀\n")
+
+def seleccionar_dificultad():
+    """Permite al jugador seleccionar el nivel de dificultad"""
+    print("\n📊 Selecciona la dificultad:")
+    print("1. 🟢 Fácil (1-50)")
+    print("2. 🟡 Medio (1-100)")
+    print("3. 🔴 Difícil (1-200)")
+    
+    while True:
+        opcion = input("\nElige (1-3): ")
+        if opcion == "1":
+            return 50, "Fácil"
+        elif opcion == "2":
+            return 100, "Medio"
+        elif opcion == "3":
+            return 200, "Difícil"
+        else:
+            print("❌ Opción no válida")
+
+def dar_pista(intento, numero_secreto):
+    """Proporciona pistas al jugador"""
+    diferencia = abs(intento - numero_secreto)
+    
+    if intento < numero_secreto:
+        if diferencia <= 5:
+            print("🔥 ¡Muy cerca! El número es un poco MAYOR")
+        elif diferencia <= 10:
+            print("📈 El número es MAYOR")
+        else:
+            print("⬆️  El número es MUCHO MAYOR")
+    else:
+        if diferencia <= 5:
+            print("🔥 ¡Muy cerca! El número es un poco MENOR")
+        elif diferencia <= 10:
+            print("📉 El número es MENOR")
+        else:
+            print("⬇️  El número es MUCHO MENOR")
+
+def jugar():
+    """Función principal del juego"""
+    mostrar_bienvenida()
+    
+    # Seleccionar dificultad
+    rango_maximo, dificultad = seleccionar_dificultad()
+    print(f"\n🎯 Dificultad: {dificultad}")
+    print(f"🔢 Rango: 1 - {rango_maximo}")
+    
+    # Generar número secreto
+    numero_secreto = random.randint(1, rango_maximo)
+    intentos = 0
+    intentos_maximos = rango_maximo // 10  # 10% del rango
+    
+    print(f"💡 Tienes {intentos_maximos} intentos\n")
+    print("="*50)
+    
+    while intentos < intentos_maximos:
+        try:
+            intento = int(input(f"\n🎯 Intento {intentos + 1}/{intentos_maximos}: "))
+            
+            # Validar rango
+            if intento < 1 or intento > rango_maximo:
+                print(f"❌ Por favor ingresa un número entre 1 y {rango_maximo}")
+                continue
+            
+            intentos += 1
+            
+            # Verificar si acertó
+            if intento == numero_secreto:
+                print("\n" + "="*50)
+                print("🎉 ¡¡¡FELICIDADES!!! 🎉")
+                print(f"✅ ¡Adivinaste el número! Era {numero_secreto}")
+                print(f"📊 Lo lograste en {intentos} intento(s)")
+                
+                # Calcular puntuación
+                puntos = max(100 - (intentos * 10), 10)
+                print(f"⭐ Puntuación: {puntos} puntos")
+                print("="*50)
+                return True
+            else:
+                dar_pista(intento, numero_secreto)
+                restantes = intentos_maximos - intentos
+                if restantes > 0:
+                    print(f"Intentos restantes: {restantes}")
+        
+        except ValueError:
+            print("❌ Por favor ingresa un número válido")
+    
+    # Se acabaron los intentos
+    print("\n" + "="*50)
+    print("😢 ¡Oh no! Te quedaste sin intentos")
+    print(f"🔢 El número secreto era: {numero_secreto}")
+    print("="*50)
+    return False
+
+def jugar_de_nuevo():
+    """Pregunta si el jugador quiere jugar otra vez"""
+    respuesta = input("\n¿Quieres jugar de nuevo? (s/n): ").lower()
+    return respuesta == 's' or respuesta == 'si' or respuesta == 'sí'
+
+def main():
+    """Función principal que controla el flujo del juego"""
+    partidas_ganadas = 0
+    partidas_jugadas = 0
+    
+    while True:
+        if jugar():
+            partidas_ganadas += 1
+        partidas_jugadas += 1
+        
+        if not jugar_de_nuevo():
+            break
+    
+    # Estadísticas finales
+    print("\n" + "="*50)
+    print("📊 ESTADÍSTICAS FINALES")
+    print("="*50)
+    print(f"🎮 Partidas jugadas: {partidas_jugadas}")
+    print(f"🏆 Partidas ganadas: {partidas_ganadas}")
+    if partidas_jugadas > 0:
+        porcentaje = (partidas_ganadas / partidas_jugadas) * 100
+        print(f"📈 Porcentaje de éxito: {porcentaje:.1f}%")
+    print("="*50)
+    print("\n👋 ¡Gracias por jugar! Hasta la próxima 🎮\n")
+
+# Ejecutar el juego
+if __name__ == "__main__":
+    main()</code></pre>
+                        </div>
+
+                        <div class="info-box info-warning">
+                            <div class="info-icon">🎨</div>
+                            <div class="info-content">
+                                <strong>Mejoras sugeridas:</strong>
+                                <ul>
+                                    <li>Guardar tabla de récords en un archivo</li>
+                                    <li>Modo multijugador (2 personas)</li>
+                                    <li>Límite de tiempo por intento</li>
+                                    <li>Sonidos de victoria/derrota (usando módulo winsound o pygame)</li>
+                                    <li>Sistema de logros y badges</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="markProjectComplete(2)" style="margin-top: 1rem;">
+                            <span>✅</span> Marcar como Completado
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Improvements Section -->
+        <section id="mejoras" class="section section-objectives">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">💡</span>
+                    <h2 class="section-title">Desafíos y Mejoras</h2>
+                    <p class="section-subtitle">Lleva tus proyectos al siguiente nivel</p>
+                </div>
+
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <div class="objective-icon">🔨</div>
+                        <h3>Personaliza los Proyectos</h3>
+                        <p>Cambia colores, mensajes y agrega tu toque personal a los proyectos</p>
+                    </div>
+
+                    <div class="objective-card">
+                        <div class="objective-icon">➕</div>
+                        <h3>Añade Funcionalidades</h3>
+                        <p>Implementa las mejoras sugeridas o crea tus propias ideas</p>
+                    </div>
+
+                    <div class="objective-card">
+                        <div class="objective-icon">📁</div>
+                        <h3>Guarda Datos</h3>
+                        <p>Aprende a guardar puntuaciones e históricos en archivos de texto</p>
+                    </div>
+
+                    <div class="objective-card">
+                        <div class="objective-icon">🎨</div>
+                        <h3>Mejora la Interfaz</h3>
+                        <p>Usa librerías como colorama para agregar colores a la consola</p>
+                    </div>
+                </div>
+
+                <div class="info-box info-success"
+                    style="margin-top: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    <div class="info-icon">🎓</div>
+                    <div class="info-content">
+                        <strong>Próximos Pasos en tu Viaje con Python:</strong>
+                        <ul>
+                            <li>📚 Aprende sobre listas, tuplas y diccionarios</li>
+                            <li>🔄 Explora la programación orientada a objetos (POO)</li>
+                            <li>📁 Trabaja con archivos y bases de datos</li>
+                            <li>🌐 Crea aplicaciones web con Flask o Django</li>
+                            <li>📊 Analiza datos con Pandas y NumPy</li>
+                            <li>🤖 Iníciate en Machine Learning con scikit-learn</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Completion Section -->
+        <section class="section section-next">
+            <div class="container">
+                <div class="next-steps-card">
+                    <h2>🎉 ¡Felicitaciones!</h2>
+                    <p>Has completado el Curso de Python desde Cero. Ahora tienes las bases sólidas para continuar tu
+                        viaje como programador.</p>
+                    <div class="next-actions">
+                        <button class="btn btn-primary btn-large" onclick="window.location.href='..index.html'">
+                            <span>🏠</span> Volver al Inicio
+                        </button>
+                        <button class="btn btn-outline btn-large"
+                            onclick="window.location.href='../python-course-day1/index.html'">
+                            <span>🔄</span> Repasar Día 1
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <h3 style="margin-bottom: 1rem;">🌟 Lo que has logrado:</h3>
+                        <div class="features-grid" style="margin-top: 1rem;">
+                            <div style="text-align: center;">
+                                <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">✅</span>
+                                <strong>Fundamentos sólidos</strong>
+                            </div>
+                            <div style="text-align: center;">
+                                <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">🔧</span>
+                                <strong>Control de flujo</strong>
+                            </div>
+                            <div style="text-align: center;">
+                                <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">⚙️</span>
+                                <strong>Funciones y módulos</strong>
+                            </div>
+                            <div style="text-align: center;">
+                                <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">🚀</span>
+                                <strong>Proyectos reales</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🐍 Curso Python</h3>
+                    <p>Aprendiste programación desde cero. ¡Sigue practicando y construyendo proyectos!</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="../python-course-day1/index.html">Día 1: Fundamentos</a></li>
+                        <li><a href="../python-course-day2/index.html">Día 2: Control de Flujo</a></li>
+                        <li><a href="../python-course-day3/index.html">Día 3: Funciones</a></li>
+                        <li><a href="index.html">Día 4: Proyecto Final</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Progreso</h4>
+                    <div class="footer-progress">
+                        <div class="progress-circle">
+                            <span id="footerProgress">0%</span>
+                        </div>
+                        <p>Proyectos completados</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Hecho con ❤️ para aprender Python • 2024</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modalContainer"></div>
+
+    <!-- Scripts -->
+    <script src="script-day4.js"></script>
+</body>
+
+</html>

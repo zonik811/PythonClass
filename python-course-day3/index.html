@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprende Python - Día 3: Funciones y Modularización">
+    <meta name="keywords" content="python, curso, programación, funciones, def, return, parámetros, módulos">
+    <meta name="author" content="Curso Python">
+
+    <title>🐍 Python Día 3 - Funciones y Modularización</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles - Shared from Day 1 -->
+    <link rel="stylesheet" href="../python-course-day1/styles.css">
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🐍</span>
+                    <span class="badge-text">Día 3</span>
+                </div>
+                <h1 class="hero-title">Funciones y Modularización</h1>
+                <p class="hero-subtitle">Aprende a escribir código reutilizable y organizado con funciones y módulos</p>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value">3 hrs</div>
+                        <div class="stat-label">Duración</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-value">5 temas</div>
+                        <div class="stat-label">Conceptos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💻</div>
+                        <div class="stat-value">3 ejemplos</div>
+                        <div class="stat-label">Prácticos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value">5 ejercicios</div>
+                        <div class="stat-label">Desafíos</div>
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="scrollToSection('objetivos')">
+                        <span>🚀</span> Comenzar Ahora
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='../python-course-day2/index.html'">
+                        <span>⬅️</span> Volver al Día 2
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-tracker" id="progressTracker">
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% completado</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">🐍 Python Día 3</div>
+            <div class="nav-links">
+                <a href="#objetivos" class="nav-link">Objetivos</a>
+                <a href="#teoria" class="nav-link">Teoría</a>
+                <a href="#ejemplos" class="nav-link">Ejemplos</a>
+                <a href="#ejercicios" class="nav-link">Ejercicios</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Objetivos Section -->
+        <section id="objetivos" class="section section-objectives">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">🎯</span>
+                    <h2 class="section-title">Objetivos de Aprendizaje</h2>
+                    <p class="section-subtitle">Al completar este día, serás capaz de:</p>
+                </div>
+
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <div class="objective-icon">🔧</div>
+                        <h3>Definir Funciones</h3>
+                        <p>Crear funciones reutilizables usando def y entender su estructura básica</p>
+                        <div class="objective-check">
+                            <input type="checkbox" id="obj1" onchange="updateProgress()">
+                            <label for="obj1">Completado</label>
+                        </div>
+                    </div>
+
+                    <div class="objective-card">
+                        <div class="objective-icon">📥</div>
+                        <h3>Parámetros y Return</h3>
+                        <p>Trabajar con parámetros, valores por defecto y retornar valores desde funciones</p>
+                        <div class="objective-check">
+                            <input type="checkbox" id="obj2" onchange="updateProgress()">
+                            <label for="obj2">Completado</label>
+                        </div>
+                    </div>
+
+                    <div class="objective-card">
+                        <div class="objective-icon">🔍</div>
+                        <h3>Scope de Variables</h3>
+                        <p>Entender el alcance de variables locales y globales dentro de funciones</p>
+                        <div class="objective-check">
+                            <input type="checkbox" id="obj3" onchange="updateProgress()">
+                            <label for="obj3">Completado</label>
+                        </div>
+                    </div>
+
+                    <div class="objective-card">
+                        <div class="objective-icon">📦</div>
+                        <h3>Módulos</h3>
+                        <p>Importar y usar módulos para organizar tu código de forma profesional</p>
+                        <div class="objective-check">
+                            <input type="checkbox" id="obj4" onchange="updateProgress()">
+                            <label for="obj4">Completado</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Theory Section -->
+        <section id="teoria" class="section section-theory">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">📖</span>
+                    <h2 class="section-title">Teoría - Funciones y Modularización</h2>
+                    <p class="section-subtitle">Aprende a escribir código organizado y reutilizable</p>
+                </div>
+
+                <!-- Defining Functions -->
+                <div class="theory-block">
+                    <div class="theory-header">
+                        <h3>1. ¿Qué son las Funciones?</h3>
+                    </div>
+                    <div class="theory-content">
+                        <p>Una <strong>función</strong> es un bloque de código reutilizable que realiza una tarea
+                            específica. Las funciones nos ayudan a:</p>
+                        <ul>
+                            <li>✅ <strong>Evitar repetir código</strong> (DRY: Don't Repeat Yourself)</li>
+                            <li>✅ <strong>Organizar</strong> nuestro programa en partes lógicas</li>
+                            <li>✅ <strong>Facilitar el mantenimiento</strong> y debugging</li>
+                            <li>✅ <strong>Reutilizar</strong> código en diferentes partes del programa</li>
+                        </ul>
+
+                        <h4>Sintaxis básica:</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-lang">Python - Definir una función</span>
+                                <button class="btn-copy" onclick="copyCode(this)">📋 Copiar</button>
+                            </div>
+                            <pre><code>def saludar():
+    """Esta es una función que imprime un saludo"""
+    print("¡Hola!")
+    print("Bienvenido a Python")
+
+# Llamar (ejecutar) la función
+saludar()
+
+# Salida:
+# ¡Hola!
+# Bienvenido a Python</code></pre>
+                        </div>
+
+                        <div class="info-box info-success">
+                            <div class="info-icon">💡</div>
+                            <div class="info-content">
+                                <strong>Componentes de una función:</strong>
+                                <ul>
+                                    <li><code>def</code> - Palabra clave para definir</li>
+                                    <li><code>saludar</code> - Nombre de la función</li>
+                                    <li><code>()</code> - Paréntesis para parámetros</li>
+                                    <li><code>:</code> - Dos puntos al final</li>
+                                    <li>Cuerpo indentado - El código a ejecutar</li>
+                                    <li><code>saludar()</code> - Llamada a la función</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parameters and Return -->
+                <div class="theory-block">
+                    <div class="theory-header">
+                        <h3>2. Parámetros y Return</h3>
+                    </div>
+                    <div class="theory-content">
+                        <p>Las funciones pueden <strong>recibir datos</strong> (parámetros) y <strong>devolver
+                                resultados</strong> (return).</p>
+
+                        <h4>Funciones con parámetros:</h4>
+                        <div class="code-block">
+                            <pre><code>def saludar_persona(nombre):
+    """Saluda a una persona específica"""
+    print(f"¡Hola, {nombre}!")
+
+saludar_persona("Ana")    # ¡Hola, Ana!
+saludar_persona("Carlos") # ¡Hola, Carlos!
+
+# Múltiples parámetros
+def presentar(nombre, edad):
+    print(f"Me llamo {nombre} y tengo {edad} años")
+
+presentar("María", 25)  # Me llamo María y tengo 25 años</code></pre>
+                        </div>
+
+                        <h4>Funciones que retornan valores:</h4>
+                        <div class="code-block">
+                            <pre><code>def sumar(a, b):
+    """Suma dos números y retorna el resultado"""
+    resultado = a + b
+    return resultado
+
+# Usar el valor retornado
+total = sumar(5, 3)
+print(total)  # 8
+
+# Directamente en expresiones
+doble_suma = sumar(10, 20) * 2
+print(doble_suma)  # 60</code></pre>
+                        </div>
+
+                        <div class="split-content">
+                            <div class="split-item">
+                                <h4>⚙️ Parámetros por Defecto</h4>
+                                <div class="code-block">
+                                    <pre><code>def saludar(nombre="amigo"):
+    print(f"Hola, {nombre}")
+
+saludar()         # Hola, amigo
+saludar("Ana")    # Hola, Ana
+
+def potencia(base, exponente=2):
+    return base ** exponente
+
+print(potencia(5))     # 25 (5²)
+print(potencia(5, 3))  # 125 (5³)</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="split-item">
+                                <h4>🔄 Retornar Múltiples Valores</h4>
+                                <div class="code-block">
+                                    <pre><code>def calcular(a, b):
+    suma = a + b
+    resta = a - b
+    return suma, resta
+
+s, r = calcular(10, 3)
+print(s)  # 13
+print(r)  # 7
+
+# O como tupla
+resultado = calcular(10, 3)
+print(resultado)  # (13, 7)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-box info-warning">
+                            <div class="info-icon">⚠️</div>
+                            <div class="info-content">
+                                <strong>Importante:</strong> Cuando una función ejecuta <code>return</code>, termina
+                                inmediatamente. El código después de <code>return</code> no se ejecuta.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scope -->
+                <div class="theory-block">
+                    <div class="theory-header">
+                        <h3>3. Scope de Variables (Alcance)</h3>
+                    </div>
+                    <div class="theory-content">
+                        <p>El <strong>scope</strong> determina dónde una variable puede ser usada. Python tiene dos
+                            tipos principales:</p>
+
+                        <div class="data-types-grid">
+                            <div class="data-type-card">
+                                <div class="data-type-icon">🌍</div>
+                                <h4>Variables Globales</h4>
+                                <p class="data-type-desc">Definidas fuera de funciones</p>
+                                <div class="code-block">
+                                    <pre><code>x = 10  # Global
+
+def mostrar():
+    print(x)  # ✅ Puede leer
+
+mostrar()  # 10</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="data-type-card">
+                                <div class="data-type-icon">🏠</div>
+                                <h4>Variables Locales</h4>
+                                <p class="data-type-desc">Definidas dentro de funciones</p>
+                                <div class="code-block">
+                                    <pre><code>def crear():
+    y = 5  # Local
+    print(y)
+
+crear()  # 5
+# print(y)  # ❌ Error</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4>Modificar variables globales:</h4>
+                        <div class="code-block">
+                            <pre><code>contador = 0  # Variable global
+
+def incrementar():
+    global contador  # Declarar como global
+    contador += 1
+
+incrementar()
+incrementar()
+print(contador)  # 2</code></pre>
+                        </div>
+
+                        <div class="info-box info-error">
+                            <div class="info-icon">🚨</div>
+                            <div class="info-content">
+                                <strong>Buena práctica:</strong> Evita usar <code>global</code> cuando sea posible. Es
+                                mejor retornar valores y usar parámetros.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modules -->
+                <div class="theory-block">
+                    <div class="theory-header">
+                        <h3>4. Módulos - Organiza Tu Código</h3>
+                    </div>
+                    <div class="theory-content">
+                        <p>Un <strong>módulo</strong> es un archivo .py que contiene funciones y variables que puedes
+                            reutilizar. Python viene con muchos módulos integrados.</p>
+
+                        <h4>Importar módulos integrados:</h4>
+                        <div class="code-block">
+                            <pre><code># Importar módulo completo
+import math
+
+print(math.pi)           # 3.141592...
+print(math.sqrt(16))     # 4.0
+print(math.pow(2, 3))    # 8.0
+
+# Importar funciones específicas
+from math import sqrt, pi
+
+print(sqrt(25))  # 5.0
+print(pi)        # 3.141592...
+
+# Importar con alias
+import random as rd
+
+numero = rd.randint(1, 10)
+print(numero)  # Número aleatorio entre 1 y 10</code></pre>
+                        </div>
+
+                        <h4>Módulos útiles de Python:</h4>
+                        <div class="operators-tabs">
+                            <div class="tab-buttons">
+                                <button class="tab-button active" onclick="switchTab('math')">math</button>
+                                <button class="tab-button" onclick="switchTab('random')">random</button>
+                                <button class="tab-button" onclick="switchTab('datetime')">datetime</button>
+                            </div>
+
+                            <div id="tab-math" class="tab-content active">
+                                <div class="code-block">
+                                    <pre><code>import math
+
+# Constantes
+print(math.pi)      # 3.141592653589793
+print(math.e)       # 2.718281828459045
+
+# Funciones matemáticas
+print(math.sqrt(16))      # 4.0  (raíz cuadrada)
+print(math.pow(2, 3))     # 8.0  (potencia)
+print(math.ceil(4.3))     # 5    (redondeo arriba)
+print(math.floor(4.7))    # 4    (redondeo abajo)
+print(math.factorial(5))  # 120  (factorial)</code></pre>
+                                </div>
+                            </div>
+
+                            <div id="tab-random" class="tab-content">
+                                <div class="code-block">
+                                    <pre><code>import random
+
+# Números aleatorios
+print(random.randint(1, 10))     # Entero entre 1 y 10
+print(random.random())           # Float entre 0 y 1
+print(random.uniform(1.5, 5.5))  # Float entre 1.5 y 5.5
+
+# Listas aleatorias
+lista = [1, 2, 3, 4, 5]
+print(random.choice(lista))      # Elemento aleatorio
+random.shuffle(lista)            # Mezclar lista
+print(lista)</code></pre>
+                                </div>
+                            </div>
+
+                            <div id="tab-datetime" class="tab-content">
+                                <div class="code-block">
+                                    <pre><code>import datetime
+
+# Fecha y hora actual
+ahora = datetime.datetime.now()
+print(ahora)  # 2024-01-15 14:30:45.123456
+
+# Componentes
+print(ahora.year)     # 2024
+print(ahora.month)    # 1
+print(ahora.day)      # 15
+print(ahora.hour)     # 14
+print(ahora.minute)   # 30
+
+# Formatear
+print(ahora.strftime("%d/%m/%Y"))  # 15/01/2024</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Best Practices -->
+                <div class="theory-block highlight-block">
+                    <div class="theory-header">
+                        <h3>💡 Buenas Prácticas con Funciones</h3>
+                    </div>
+                    <div class="theory-content">
+                        <div class="info-box info-success">
+                            <div class="info-icon">✅</div>
+                            <div class="info-content">
+                                <strong>DO (Hacer):</strong>
+                                <ul>
+                                    <li>Usa nombres descriptivos: <code>calcular_promedio()</code> mejor que
+                                        <code>calc()</code></li>
+                                    <li>Una función = una tarea específica</li>
+                                    <li>Usa docstrings para documentar: <code>"""Descripción"""</code></li>
+                                    <li>Retorna valores en lugar de imprimir</li>
+                                    <li>Mantén funciones cortas (< 20 líneas idealmente)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="info-box info-error">
+                            <div class="info-icon">❌</div>
+                            <div class="info-content">
+                                <strong>DON'T (No hacer):</strong>
+                                <ul>
+                                    <li>Nombres genéricos: <code>func1()</code>, <code>hacer_cosas()</code></li>
+                                    <li>Funciones que hacen demasiadas cosas</li>
+                                    <li>Modificar variables globales sin necesidad</li>
+                                    <li>Funciones sin documentación</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h4>Ejemplo de función bien escrita:</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-lang">Python - Función profesional</span>
+                                <button class="btn-copy" onclick="copyCode(this)">📋 Copiar</button>
+                            </div>
+                            <pre><code>def calcular_area_circulo(radio):
+    """
+    Calcula el área de un círculo dado su radio.
+    
+    Args:
+        radio (float): El radio del círculo
+        
+    Returns:
+        float: El área del círculo
+        
+    Raises:
+        ValueError: Si el radio es negativo
+    """
+    if radio < 0:
+        raise ValueError("El radio no puede ser negativo")
+    
+    import math
+    area = math.pi * radio ** 2
+    return area
+
+# Uso
+try:
+    resultado = calcular_area_circulo(5)
+    print(f"Área: {resultado:.2f}")
+except ValueError as e:
+    print(f"Error: {e}")</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examples Section -->
+        <section id="ejemplos" class="section section-examples">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">💻</span>
+                    <h2 class="section-title">Ejemplos Prácticos</h2>
+                    <p class="section-subtitle">Domina las funciones con ejemplos reales</p>
+                </div>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <div class="example-number">01</div>
+                        <h3>Funciones Básicas</h3>
+                        <p>Aprende a definir y llamar funciones simples y con parámetros</p>
+                        <div class="example-tags">
+                            <span class="tag">def</span>
+                            <span class="tag">parámetros</span>
+                            <span class="tag">return</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showExample(1)">
+                            <span>👁️</span> Ver Ejemplo
+                        </button>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-number">02</div>
+                        <h3>Parámetros Avanzados</h3>
+                        <p>Explora valores por defecto y retorno de múltiples valores</p>
+                        <div class="example-tags">
+                            <span class="tag">defaults</span>
+                            <span class="tag">múltiple return</span>
+                            <span class="tag">scope</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showExample(2)">
+                            <span>👁️</span> Ver Ejemplo
+                        </button>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-number">03</div>
+                        <h3>Módulos en Acción</h3>
+                        <p>Usa módulos de Python para crear programas más potentes</p>
+                        <div class="example-tags">
+                            <span class="tag">import</span>
+                            <span class="tag">math</span>
+                            <span class="tag">random</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showExample(3)">
+                            <span>👁️</span> Ver Ejemplo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercises Section -->
+        <section id="ejercicios" class="section section-exercises">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">✅</span>
+                    <h2 class="section-title">Ejercicios Prácticos</h2>
+                    <p class="section-subtitle">Practica creando tus propias funciones</p>
+                </div>
+
+                <div class="exercises-container">
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <span class="exercise-badge">Ejercicio 1</span>
+                            <span class="exercise-difficulty easy">Fácil</span>
+                        </div>
+                        <h3>Calculadora de Funciones</h3>
+                        <p>Crea 4 funciones: <code>sumar(a, b)</code>, <code>restar(a, b)</code>,
+                            <code>multiplicar(a, b)</code> y <code>dividir(a, b)</code>. Cada una debe retornar el
+                            resultado de la operación.</p>
+                        <details class="exercise-hint">
+                            <summary>💡 Pista</summary>
+                            <p>Usa <code>def nombre(parametros):</code> y <code>return resultado</code>. Para dividir,
+                                verifica que el divisor no sea cero.</p>
+                        </details>
+                        <button class="btn btn-secondary" onclick="toggleSolution(1)">
+                            <span>🔓</span> Ver Solución
+                        </button>
+                    </div>
+
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <span class="exercise-badge">Ejercicio 2</span>
+                            <span class="exercise-difficulty medium">Medio</span>
+                        </div>
+                        <h3>Función Es Primo</h3>
+                        <p>Crea una función <code>es_primo(n)</code> que retorne <code>True</code> si el número es
+                            primo, <code>False</code> si no lo es.</p>
+                        <details class="exercise-hint">
+                            <summary>💡 Pista</summary>
+                            <p>Un número es primo si solo es divisible por 1 y por sí mismo. Usa un bucle for para
+                                verificar divisibilidad.</p>
+                        </details>
+                        <button class="btn btn-secondary" onclick="toggleSolution(2)">
+                            <span>🔓</span> Ver Solución
+                        </button>
+                    </div>
+
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <span class="exercise-badge">Ejercicio 3</span>
+                            <span class="exercise-difficulty medium">Medio</span>
+                        </div>
+                        <h3>Función Factorial</h3>
+                        <p>Crea una función <code>factorial(n)</code> que calcule el factorial de un número (n! = n ×
+                            (n-1) × ... × 1).</p>
+                        <details class="exercise-hint">
+                            <summary>💡 Pista</summary>
+                            <p>Usa un bucle for desde 1 hasta n, multiplicando en cada iteración. El factorial de 0 es
+                                1.</p>
+                        </details>
+                        <button class="btn btn-secondary" onclick="toggleSolution(3)">
+                            <span>🔓</span> Ver Solución
+                        </button>
+                    </div>
+
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <span class="exercise-badge">Ejercicio 4</span>
+                            <span class="exercise-difficulty hard">Difícil</span>
+                        </div>
+                        <h3>Verificador de Palíndromo</h3>
+                        <p>Crea una función <code>es_palindromo(palabra)</code> que retorne <code>True</code> si la
+                            palabra es un palíndromo (se lee igual al derecho y al revés).</p>
+                        <details class="exercise-hint">
+                            <summary>💡 Pista</summary>
+                            <p>Compara la palabra con su versión invertida usando <code>palabra[::-1]</code>. Considera
+                                convertir a minúsculas.</p>
+                        </details>
+                        <button class="btn btn-secondary" onclick="toggleSolution(4)">
+                            <span>🔓</span> Ver Solución
+                        </button>
+                    </div>
+
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <span class="exercise-badge">Ejercicio 5</span>
+                            <span class="exercise-difficulty hard">Difícil</span>
+                        </div>
+                        <h3>Lista de Números Primos</h3>
+                        <p>Crea una función <code>primeros_n_primos(n)</code> que retorne una lista con los primeros n
+                            números primos.</p>
+                        <details class="exercise-hint">
+                            <summary>💡 Pista</summary>
+                            <p>Reutiliza la función <code>es_primo()</code> del ejercicio 2. Usa un bucle while para
+                                encontrar n primos.</p>
+                        </details>
+                        <button class="btn btn-secondary" onclick="toggleSolution(5)">
+                            <span>🔓</span> Ver Solución
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Steps Section -->
+        <section class="section section-next">
+            <div class="container">
+                <div class="next-steps-card">
+                    <h2>🎉 ¡Magistral!</h2>
+                    <p>Has dominado las funciones en Python. Ahora puedes escribir código reutilizable y organizado como
+                        un profesional.</p>
+                    <div class="next-actions">
+                        <button class="btn btn-primary btn-large" onclick="alert('¡Prepárate para el proyecto final!')">
+                            <span>➡️</span> Día 4: Proyecto Final
+                        </button>
+                        <button class="btn btn-outline btn-large"
+                            onclick="window.location.href='../python-course-day2/index.html'">
+                            <span>⬅️</span> Volver al Día 2
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🐍 Curso Python</h3>
+                    <p>Aprende programación desde cero con el lenguaje más popular del mundo.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="../python-course-day1/index.html">Día 1: Fundamentos</a></li>
+                        <li><a href="../python-course-day2/index.html">Día 2: Control de Flujo</a></li>
+                        <li><a href="index.html">Día 3: Funciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Progreso</h4>
+                    <div class="footer-progress">
+                        <div class="progress-circle">
+                            <span id="footerProgress">0%</span>
+                        </div>
+                        <p>Día 3 completado</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Hecho con ❤️ para aprender Python • 2024</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modalContainer"></div>
+
+    <!-- Scripts -->
+    <script src="script-day3.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Curso completo de Python desde cero - Aprende programación de forma práctica e interactiva">
+    <meta name="keywords" content="python, curso, programación, aprender, tutorial, gratis">
+    <meta name="author" content="Curso Python">
+
+    <title>🐍 Curso Completo de Python - Aprende Desde Cero</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="python-course-day1/styles.css">
+    <style>
+        /* Additional styles for homepage */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .day-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-primary);
+        }
+
+        .day-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            border-color: var(--primary-light);
+        }
+
+        .day-card.available {
+            opacity: 1;
+        }
+
+        .day-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            background: var(--gradient-primary);
+            color: var(--bg-primary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-lg);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .day-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .day-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.6;
+        }
+
+        .day-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .topic-tag {
+            background: var(--bg-tertiary);
+            color: var(--primary-light);
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+        }
+
+        .day-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--bg-tertiary);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .day-progress {
+            background: var(--bg-tertiary);
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .day-progress-fill {
+            height: 100%;
+            background: var(--gradient-success);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-light);
+        }
+
+        .overall-progress {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .progress-percentage {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🐍</span>
+                    <span class="badge-text">Curso Completo</span>
+                </div>
+                <h1 class="hero-title">Aprende Python Desde Cero</h1>
+                <p class="hero-subtitle">Un curso práctico e interactivo que te llevará de principiante a programador
+                </p>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-value">4 días</div>
+                        <div class="stat-label">De contenido</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value">10+ hrs</div>
+                        <div class="stat-label">De aprendizaje</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💻</div>
+                        <div class="stat-value">15+ ejemplos</div>
+                        <div class="stat-label">Prácticos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value">20+ ejercicios</div>
+                        <div class="stat-label">Para practicar</div>
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-large" onclick="scrollToSection('dias')">
+                        <span>🚀</span> Comenzar Curso
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="scrollToSection('features')">
+                        <span>📖</span> Saber Más
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Features Section -->
+        <section id="features" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">✨</span>
+                    <h2 class="section-title">¿Por Qué Este Curso?</h2>
+                    <p class="section-subtitle">Aprende Python de la forma más efectiva</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">🎯</span>
+                        <h3>100% Práctico</h3>
+                        <p>Aprende haciendo, no solo leyendo. Cada concepto viene con ejemplos y ejercicios.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">📱</span>
+                        <h3>Totalmente Interactivo</h3>
+                        <p>Interfaz moderna con seguimiento de progreso, ejemplos de código y soluciones.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">🚀</span>
+                        <h3>De Cero a Héroe</h3>
+                        <p>Desde variables hasta proyectos completos en un camino progresivo.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">💾</span>
+                        <h3>Guarda Tu Progreso</h3>
+                        <p>Tu avance se guarda automáticamente. Continúa donde lo dejaste.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">📚</span>
+                        <h3>Contenido Completo</h3>
+                        <p>Variables, control de flujo, funciones y proyectos reales.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">🎨</span>
+                        <h3>Diseño Premium</h3>
+                        <p>Interfaz moderna y atractiva que hace el aprendizaje más agradable.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overall Progress -->
+        <section id="progreso" class="section section-objectives">
+            <div class="container">
+                <div class="overall-progress">
+                    <div class="progress-header">
+                        <div>
+                            <h3>Tu Progreso General</h3>
+                            <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                                Completa cada día para dominar Python
+                            </p>
+                        </div>
+                        <div class="progress-percentage" id="overallProgress">0%</div>
+                    </div>
+                    <div class="progress-bar" style="height: 12px; margin-bottom: 1rem;">
+                        <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+                    </div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">
+                        <span id="completedDays">0</span> de 4 días completados
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Days -->
+        <section id="dias" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">📅</span>
+                    <h2 class="section-title">Contenido del Curso</h2>
+                    <p class="section-subtitle">Aprende paso a paso con nuestro plan estructurado</p>
+                </div>
+
+                <div class="course-grid">
+                    <!-- Day 1 -->
+                    <div class="day-card available" onclick="window.location.href='python-course-day1/index.html'">
+                        <span class="day-badge">🐍 Día 1</span>
+                        <h3>Fundamentos de Python</h3>
+                        <p class="day-description">
+                            Aprende los conceptos básicos: variables, tipos de datos, operadores y tu primer programa.
+                        </p>
+
+                        <div class="day-topics">
+                            <span class="topic-tag">Variables</span>
+                            <span class="topic-tag">Tipos de datos</span>
+                            <span class="topic-tag">Operadores</span>
+                            <span class="topic-tag">print() e input()</span>
+                        </div>
+
+                        <div class="day-progress">
+                            <div class="day-progress-fill" id="day1Progress" style="width: 0%"></div>
+                        </div>
+
+                        <div class="day-meta">
+                            <span class="meta-item">⏱️ 2.5 horas</span>
+                            <span class="meta-item">📚 5 temas</span>
+                            <span class="meta-item">✅ 5 ejercicios</span>
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%;">
+                            <span>▶️</span> Comenzar
+                        </button>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="day-card available" onclick="window.location.href='python-course-day2/index.html'">
+                        <span class="day-badge">🐍 Día 2</span>
+                        <h3>Control de Flujo</h3>
+                        <p class="day-description">
+                            Domina las decisiones y bucles: if/elif/else, for, while, break y continue.
+                        </p>
+
+                        <div class="day-topics">
+                            <span class="topic-tag">Condicionales</span>
+                            <span class="topic-tag">Bucle for</span>
+                            <span class="topic-tag">Bucle while</span>
+                            <span class="topic-tag">break/continue</span>
+                        </div>
+
+                        <div class="day-progress">
+                            <div class="day-progress-fill" id="day2Progress" style="width: 0%"></div>
+                        </div>
+
+                        <div class="day-meta">
+                            <span class="meta-item">⏱️ 2.5 horas</span>
+                            <span class="meta-item">📚 4 temas</span>
+                            <span class="meta-item">✅ 5 ejercicios</span>
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%;">
+                            <span>▶️</span> Comenzar
+                        </button>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="day-card available" onclick="window.location.href='python-course-day3/index.html'">
+                        <span class="day-badge">🐍 Día 3</span>
+                        <h3>Funciones y Modularización</h3>
+                        <p class="day-description">
+                            Aprende a crear funciones reutilizables, parámetros, return y módulos.
+                        </p>
+
+                        <div class="day-topics">
+                            <span class="topic-tag">Definir funciones</span>
+                            <span class="topic-tag">Parámetros</span>
+                            <span class="topic-tag">Return</span>
+                            <span class="topic-tag">Módulos</span>
+                        </div>
+
+                        <div class="day-progress">
+                            <div class="day-progress-fill" id="day3Progress" style="width: 0%"></div>
+                        </div>
+
+                        <div class="day-meta">
+                            <span class="meta-item">⏱️ 3 horas</span>
+                            <span class="meta-item">📚 4 temas</span>
+                            <span class="meta-item">✅ 5 ejercicios</span>
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%;">
+                            <span>▶️</span> Comenzar
+                        </button>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="day-card available" onclick="window.location.href='python-course-day4/index.html'">
+                        <span class="day-badge">🐍 Día 4</span>
+                        <h3>Proyecto Final</h3>
+                        <p class="day-description">
+                            Pon en práctica todo lo aprendido con proyectos completos: calculadora y juegos.
+                        </p>
+
+                        <div class="day-topics">
+                            <span class="topic-tag">Calculadora</span>
+                            <span class="topic-tag">Juego de adivinanza</span>
+                            <span class="topic-tag">Integración</span>
+                        </div>
+
+                        <div class="day-progress">
+                            <div class="day-progress-fill" id="day4Progress" style="width: 0%"></div>
+                        </div>
+
+                        <div class="day-meta">
+                            <span class="meta-item">⏱️ 2.5 horas</span>
+                            <span class="meta-item">📚 2 proyectos</span>
+                            <span class="meta-item">✅ Todo integrado</span>
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%;">
+                            <span>▶️</span> Comenzar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="section section-next">
+            <div class="container">
+                <div class="next-steps-card">
+                    <h2>¿Listo para Comenzar?</h2>
+                    <p>Empieza tu viaje de aprendizaje hoy mismo. Python es uno de los lenguajes de programación más
+                        demandados del mundo.</p>
+                    <div class="next-actions">
+                        <button class="btn btn-primary btn-large"
+                            onclick="window.location.href='python-course-day1/index.html'">
+                            <span>🚀</span> Comenzar Día 1
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Con Python puedes:</h3>
+                        <div class="features-grid" style="margin-top: 1rem;">
+                            <div style="text-align: center;">
+                                <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">🌐</span>
+                                <strong>Desarrollo Web</strong>
+                            </div>
+                            <div style="text-align: center;">
+                                <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">🤖</span>
+                                <strong>IA y Machine Learning</strong>
+                            </div>
+                            <div style="text-align: center;">
+                                <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">📊</span>
+                                <strong>Análisis de Datos</strong>
+                            </div>
+                            <div style="text-align: center;">
+                                <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">⚙️</span>
+                                <strong>Automatización</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🐍 Curso Python</h3>
+                    <p>Aprende programación desde cero con el lenguaje más popular y versátil del mundo.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Días del Curso</h4>
+                    <ul>
+                        <li><a href="python-course-day1/index.html">Día 1: Fundamentos</a></li>
+                        <li><a href="python-course-day2/index.html">Día 2: Control de Flujo</a></li>
+                        <li><a href="python-course-day3/index.html">Día 3: Funciones</a></li>
+                        <li><a href="python-course-day4/index.html">Día 4: Proyecto Final</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Recursos Externos</h4>
+                    <ul>
+                        <li><a href="https://docs.python.org/es/3/" target="_blank">Documentación Python</a></li>
+                        <li><a href="https://www.python.org/" target="_blank">Python.org</a></li>
+                        <li><a href="https://realpython.com/" target="_blank">Real Python</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Hecho con ❤️ para enseñar Python • 2024</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Load and display progress
+        function loadProgress() {
+            // Load Day 1 progress
+            const day1Data = localStorage.getItem('pythonDay1Progress');
+            if (day1Data) {
+                const day1 = JSON.parse(day1Data);
+                const objectives = Object.values(day1.objectives);
+                const completed = objectives.filter(o => o).length;
+                const percentage = Math.round((completed / objectives.length) * 100);
+                const el = document.getElementById('day1Progress');
+                if (el) el.style.width = percentage + '%';
+            }
+
+            // Load Day 2 progress
+            const day2Data = localStorage.getItem('pythonDay2Progress');
+            if (day2Data) {
+                const day2 = JSON.parse(day2Data);
+                const objectives = Object.values(day2.objectives);
+                const completed = objectives.filter(o => o).length;
+                const percentage = Math.round((completed / objectives.length) * 100);
+                const el = document.getElementById('day2Progress');
+                if (el) el.style.width = percentage + '%';
+            }
+
+            // Load Day 3 progress
+            const day3Data = localStorage.getItem('pythonDay3Progress');
+            if (day3Data) {
+                const day3 = JSON.parse(day3Data);
+                const objectives = Object.values(day3.objectives);
+                const completed = objectives.filter(o => o).length;
+                const percentage = Math.round((completed / objectives.length) * 100);
+                const el = document.getElementById('day3Progress');
+                if (el) el.style.width = percentage + '%';
+            }
+
+            // Load Day 4 progress
+            const day4Data = localStorage.getItem('pythonDay4Progress');
+            if (day4Data) {
+                const day4 = JSON.parse(day4Data);
+                const projects = Object.values(day4.projects || {});
+                const completed = projects.filter(p => p).length;
+                const percentage = completed > 0 ? Math.round((completed / projects.length) * 100) : 0;
+                const el = document.getElementById('day4Progress');
+                if (el) el.style.width = percentage + '%';
+            }
+
+            // Calculate overall progress
+            updateOverallProgress();
+        }
+
+        function updateOverallProgress() {
+            const day1Data = localStorage.getItem('pythonDay1Progress');
+            const day2Data = localStorage.getItem('pythonDay2Progress');
+            const day3Data = localStorage.getItem('pythonDay3Progress');
+            const day4Data = localStorage.getItem('pythonDay4Progress');
+
+            let totalCompleted = 0;
+            let totalDays = 4; // All 4 days
+
+            if (day1Data) {
+                const day1 = JSON.parse(day1Data);
+                const objectives = Object.values(day1.objectives);
+                const completed = objectives.filter(o => o).length;
+                if (completed === objectives.length) totalCompleted++;
+            }
+
+            if (day2Data) {
+                const day2 = JSON.parse(day2Data);
+                const objectives = Object.values(day2.objectives);
+                const completed = objectives.filter(o => o).length;
+                if (completed === objectives.length) totalCompleted++;
+            }
+
+            if (day3Data) {
+                const day3 = JSON.parse(day3Data);
+                const objectives = Object.values(day3.objectives);
+                const completed = objectives.filter(o => o).length;
+                if (completed === objectives.length) totalCompleted++;
+            }
+
+            if (day4Data) {
+                const day4 = JSON.parse(day4Data);
+                const projects = Object.values(day4.projects || {});
+                const completed = projects.filter(p => p).length;
+                if (projects.length > 0 && completed === projects.length) totalCompleted++;
+            }
+
+            const overallPercentage = Math.round((totalCompleted / totalDays) * 100);
+            const progEl = document.getElementById('overallProgress');
+            const barEl = document.getElementById('overallProgressBar');
+            const daysEl = document.getElementById('completedDays');
+
+            if (progEl) progEl.textContent = overallPercentage + '%';
+            if (barEl) barEl.style.width = overallPercentage + '%';
+            if (daysEl) daysEl.textContent = totalCompleted;
+        }
+
+        // Load progress on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🐍 Curso Python - Homepage Loaded');
+            loadProgress();
+        });
+    </script>
+</body>
+
+</html>

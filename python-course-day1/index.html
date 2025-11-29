@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprende Python desde cero - Día 1: Fundamentos de Programación">
+    <meta name="keywords" content="python, curso, programación, aprender, fundamentos, tutorial">
+    <meta name="author" content="Curso Python">
+
+    <title>🐍 Python Día 1 - Fundamentos de Programación</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🐍</span>
+                    <span class="badge-text">Día 1</span>
+                </div>
+                <h1 class="hero-title">Fundamentos de Python</h1>
+                <p class="hero-subtitle">Aprende programación desde cero con el lenguaje más popular del mundo</p>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value">2.5 hrs</div>
+                        <div class="stat-label">Duración</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-value">5 temas</div>
+                        <div class="stat-label">Conceptos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💻</div>
+                        <div class="stat-value">3 ejemplos</div>
+                        <div class="stat-label">Prácticos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value">5 ejercicios</div>
+                        <div class="stat-label">Desafíos</div>
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="scrollToSection('objetivos')">
+                        <span>🚀</span> Comenzar Ahora
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('teoria')">
+                        <span>📖</span> Ver Teoría
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-tracker" id="progressTracker">
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% completado</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">🐍 Python Día 1</div>
+            <div class="nav-links">
+                <a href="#objetivos" class="nav-link">Objetivos</a>
+                <a href="#teoria" class="nav-link">Teoría</a>
+                <a href="#ejemplos" class="nav-link">Ejemplos</a>
+                <a href="#ejercicios" class="nav-link">Ejercicios</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Objetivos Section -->
+        <section id="objetivos" class="section section-objectives">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">🎯</span>
+                    <h2 class="section-title">Objetivos de Aprendizaje</h2>
+                    <p class="section-subtitle">Al completar este día, serás capaz de:</p>
+                </div>
+
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <div class="objective-icon">📦</div>
+                        <h3>Variables</h3>
+                        <p>Entender qué son las variables y cómo usarlas para almacenar información</p>
+                        <div class="objective-check">
+                            <input type="checkbox" id="obj1" onchange="updateProgress()">
+                            <label for="obj1">Completado</label>
+                        </div>
+                    </div>
+
+                    <div class="objective-card">
+                        <div class="objective-icon">🔢</div>
+                        <h3>Tipos de Datos</h3>
+                        <p>Conocer los tipos de datos básicos: strings, números y booleanos</p>
+                        <div class="objective-check">
+                            <input type="checkbox" id="obj2" onchange="updateProgress()">
+                            <label for="obj2">Completado</label>
+                        </div>
+                    </div>
+
+                    <div class="objective-card">
+                        <div class="objective-icon">➕</div>
+                        <h3>Operadores</h3>
+                        <p>Usar operadores aritméticos y de comparación en tus programas</p>
+                        <div class="objective-check">
+                            <input type="checkbox" id="obj3" onchange="updateProgress()">
+                            <label for="obj3">Completado</label>
+                        </div>
+                    </div>
+
+                    <div class="objective-card">
+                        <div class="objective-icon">📝</div>
+                        <h3>Strings y Números</h3>
+                        <p>Trabajar con texto y números de manera efectiva</p>
+                        <div class="objective-check">
+                            <input type="checkbox" id="obj4" onchange="updateProgress()">
+                            <label for="obj4">Completado</label>
+                        </div>
+                    </div>
+
+                    <div class="objective-card">
+                        <div class="objective-icon">💻</div>
+                        <h3>Primeros Programas</h3>
+                        <p>Escribir tus primeros programas en Python de forma autónoma</p>
+                        <div class="objective-check">
+                            <input type="checkbox" id="obj5" onchange="updateProgress()">
+                            <label for="obj5">Completado</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Theory Section -->
+        <section id="teoria" class="section section-theory">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">📖</span>
+                    <h2 class="section-title">Teoría Fundamental</h2>
+                    <p class="section-subtitle">Aprende los conceptos básicos de Python paso a paso</p>
+                </div>
+
+                <!-- Variables -->
+                <div class="theory-block">
+                    <div class="theory-header">
+                        <h3>1. Variables - Las Cajas de la Programación</h3>
+                    </div>
+                    <div class="theory-content">
+                        <p>Una variable es como una caja donde guardas información. Le pones un nombre y guardas un
+                            valor dentro.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-lang">Python</span>
+                                <button class="btn-copy" onclick="copyCode(this)">📋 Copiar</button>
+                            </div>
+                            <pre><code>nombre = "Ana"
+edad = 15
+es_estudiante = True</code></pre>
+                        </div>
+
+                        <div class="info-box info-success">
+                            <div class="info-icon">✅</div>
+                            <div class="info-content">
+                                <strong>Reglas permitidas:</strong>
+                                <ul>
+                                    <li><code>mi_variable</code></li>
+                                    <li><code>nombre2</code></li>
+                                    <li><code>_privado</code></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="info-box info-error">
+                            <div class="info-icon">❌</div>
+                            <div class="info-content">
+                                <strong>No permitido:</strong>
+                                <ul>
+                                    <li><code>2nombre</code> - No puede empezar con número</li>
+                                    <li><code>mi-variable</code> - No usar guiones</li>
+                                    <li><code>class</code> - No usar palabras reservadas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Types -->
+                <div class="theory-block">
+                    <div class="theory-header">
+                        <h3>2. Tipos de Datos Básicos</h3>
+                    </div>
+                    <div class="theory-content">
+                        <div class="data-types-grid">
+                            <div class="data-type-card">
+                                <div class="data-type-icon">📝</div>
+                                <h4>String (str)</h4>
+                                <p class="data-type-desc">Texto entre comillas</p>
+                                <div class="code-block">
+                                    <pre><code>nombre = "Carlos"
+mensaje = 'Hola mundo'</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="data-type-card">
+                                <div class="data-type-icon">🔢</div>
+                                <h4>Integer (int)</h4>
+                                <p class="data-type-desc">Números enteros</p>
+                                <div class="code-block">
+                                    <pre><code>edad = 25
+temperatura = -10</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="data-type-card">
+                                <div class="data-type-icon">💯</div>
+                                <h4>Float</h4>
+                                <p class="data-type-desc">Números decimales</p>
+                                <div class="code-block">
+                                    <pre><code>precio = 19.99
+pi = 3.14159</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="data-type-card">
+                                <div class="data-type-icon">✔️</div>
+                                <h4>Boolean (bool)</h4>
+                                <p class="data-type-desc">Verdadero o Falso</p>
+                                <div class="code-block">
+                                    <pre><code>es_mayor = True
+llueve = False</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operators -->
+                <div class="theory-block">
+                    <div class="theory-header">
+                        <h3>3. Operadores - Haciendo Cálculos</h3>
+                    </div>
+                    <div class="theory-content">
+                        <div class="operators-tabs">
+                            <div class="tab-buttons">
+                                <button class="tab-button active"
+                                    onclick="switchTab('aritmeticos')">Aritméticos</button>
+                                <button class="tab-button" onclick="switchTab('comparacion')">Comparación</button>
+                                <button class="tab-button" onclick="switchTab('logicos')">Lógicos</button>
+                            </div>
+
+                            <div id="tab-aritmeticos" class="tab-content active">
+                                <table class="operators-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Operador</th>
+                                            <th>Descripción</th>
+                                            <th>Ejemplo</th>
+                                            <th>Resultado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>+</code></td>
+                                            <td>Suma</td>
+                                            <td><code>5 + 3</code></td>
+                                            <td><code>8</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>-</code></td>
+                                            <td>Resta</td>
+                                            <td><code>10 - 4</code></td>
+                                            <td><code>6</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>*</code></td>
+                                            <td>Multiplicación</td>
+                                            <td><code>3 * 4</code></td>
+                                            <td><code>12</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>/</code></td>
+                                            <td>División</td>
+                                            <td><code>10 / 2</code></td>
+                                            <td><code>5.0</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>//</code></td>
+                                            <td>División entera</td>
+                                            <td><code>10 // 3</code></td>
+                                            <td><code>3</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>%</code></td>
+                                            <td>Módulo (resto)</td>
+                                            <td><code>10 % 3</code></td>
+                                            <td><code>1</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>**</code></td>
+                                            <td>Potencia</td>
+                                            <td><code>2 ** 3</code></td>
+                                            <td><code>8</code></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div id="tab-comparacion" class="tab-content">
+                                <table class="operators-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Operador</th>
+                                            <th>Descripción</th>
+                                            <th>Ejemplo</th>
+                                            <th>Resultado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>==</code></td>
+                                            <td>Igual a</td>
+                                            <td><code>5 == 5</code></td>
+                                            <td><code>True</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>!=</code></td>
+                                            <td>Diferente de</td>
+                                            <td><code>5 != 3</code></td>
+                                            <td><code>True</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>&gt;</code></td>
+                                            <td>Mayor que</td>
+                                            <td><code>10 &gt; 5</code></td>
+                                            <td><code>True</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>&lt;</code></td>
+                                            <td>Menor que</td>
+                                            <td><code>3 &lt; 5</code></td>
+                                            <td><code>True</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>&gt;=</code></td>
+                                            <td>Mayor o igual</td>
+                                            <td><code>5 &gt;= 5</code></td>
+                                            <td><code>True</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>&lt;=</code></td>
+                                            <td>Menor o igual</td>
+                                            <td><code>3 &lt;= 5</code></td>
+                                            <td><code>True</code></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div id="tab-logicos" class="tab-content">
+                                <div class="code-block">
+                                    <pre><code># AND - Ambos deben ser True
+True and True   # True
+True and False  # False
+
+# OR - Al menos uno debe ser True
+True or False   # True
+False or False  # False
+
+# NOT - Invierte el valor
+not True   # False
+not False  # True</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Print & Input -->
+                <div class="theory-block">
+                    <div class="theory-header">
+                        <h3>4. Funciones Básicas: print() e input()</h3>
+                    </div>
+                    <div class="theory-content">
+                        <div class="split-content">
+                            <div class="split-item">
+                                <h4>📤 print() - Mostrar mensajes</h4>
+                                <div class="code-block">
+                                    <pre><code>print("Hola mundo")
+print(42)
+print(3.14)
+
+# Imprimir variables
+nombre = "Ana"
+print(nombre)
+
+# Múltiples valores
+print("Tengo", 15, "años")</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="split-item">
+                                <h4>📥 input() - Recibir datos</h4>
+                                <div class="code-block">
+                                    <pre><code>nombre = input("¿Cómo te llamas? ")
+print("Hola, " + nombre)
+
+# Convertir a número
+edad = int(input("¿Cuántos años tienes? "))
+print("El próximo año tendrás", edad + 1)</code></pre>
+                                </div>
+                                <div class="info-box info-warning">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <code>input()</code> siempre devuelve un string. Para números, usa
+                                        <code>int()</code> o <code>float()</code>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complete Example -->
+                <div class="theory-block highlight-block">
+                    <div class="theory-header">
+                        <h3>💡 Ejemplo Completo - Calculadora de Área</h3>
+                    </div>
+                    <div class="theory-content">
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-lang">Python - Programa Completo</span>
+                                <button class="btn-copy" onclick="copyCode(this)">📋 Copiar</button>
+                            </div>
+                            <pre><code># Programa que calcula el área de un rectángulo
+
+# Pedir datos al usuario
+base = float(input("Ingresa la base: "))
+altura = float(input("Ingresa la altura: "))
+
+# Calcular área
+area = base * altura
+
+# Mostrar resultado
+print("El área del rectángulo es:", area)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examples Section -->
+        <section id="ejemplos" class="section section-examples">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">💻</span>
+                    <h2 class="section-title">Ejemplos Prácticos</h2>
+                    <p class="section-subtitle">Ejecuta estos ejemplos para ver Python en acción</p>
+                </div>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <div class="example-number">01</div>
+                        <h3>Variables</h3>
+                        <p>Aprende a crear y usar variables en Python</p>
+                        <div class="example-tags">
+                            <span class="tag">Variables</span>
+                            <span class="tag">Strings</span>
+                            <span class="tag">Números</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showExample(1)">
+                            <span>👁️</span> Ver Ejemplo
+                        </button>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-number">02</div>
+                        <h3>Tipos de Datos</h3>
+                        <p>Explora los diferentes tipos de datos en Python</p>
+                        <div class="example-tags">
+                            <span class="tag">int</span>
+                            <span class="tag">float</span>
+                            <span class="tag">bool</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showExample(2)">
+                            <span>👁️</span> Ver Ejemplo
+                        </button>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-number">03</div>
+                        <h3>Operadores</h3>
+                        <p>Practica con operadores aritméticos y lógicos</p>
+                        <div class="example-tags">
+                            <span class="tag">Aritmética</span>
+                            <span class="tag">Comparación</span>
+                            <span class="tag">Lógica</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showExample(3)">
+                            <span>👁️</span> Ver Ejemplo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercises Section -->
+        <section id="ejercicios" class="section section-exercises">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-icon">✅</span>
+                    <h2 class="section-title">Ejercicios Prácticos</h2>
+                    <p class="section-subtitle">Pon a prueba tus conocimientos</p>
+                </div>
+
+                <div class="exercises-container">
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <span class="exercise-badge">Ejercicio 1</span>
+                            <span class="exercise-difficulty easy">Fácil</span>
+                        </div>
+                        <h3>Saludo Personalizado</h3>
+                        <p>Crea un programa que pida tu nombre y edad, luego muestre un mensaje personalizado de
+                            bienvenida.</p>
+                        <details class="exercise-hint">
+                            <summary>💡 Pista</summary>
+                            <p>Usa <code>input()</code> para obtener el nombre y edad. Recuerda convertir la edad a
+                                número con <code>int()</code>.</p>
+                        </details>
+                        <button class="btn btn-secondary" onclick="toggleSolution(1)">
+                            <span>🔓</span> Ver Solución
+                        </button>
+                    </div>
+
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <span class="exercise-badge">Ejercicio 2</span>
+                            <span class="exercise-difficulty easy">Fácil</span>
+                        </div>
+                        <h3>Calculadora Simple</h3>
+                        <p>Crea una calculadora que sume dos números ingresados por el usuario y muestre el resultado.
+                        </p>
+                        <details class="exercise-hint">
+                            <summary>💡 Pista</summary>
+                            <p>Usa <code>float(input())</code> para obtener números decimales y el operador
+                                <code>+</code> para sumar.</p>
+                        </details>
+                        <button class="btn btn-secondary" onclick="toggleSolution(2)">
+                            <span>🔓</span> Ver Solución
+                        </button>
+                    </div>
+
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <span class="exercise-badge">Ejercicio 3</span>
+                            <span class="exercise-difficulty medium">Medio</span>
+                        </div>
+                        <h3>Conversor de Temperatura</h3>
+                        <p>Convierte grados Celsius a Fahrenheit usando la fórmula: F = C × 9/5 + 32</p>
+                        <details class="exercise-hint">
+                            <summary>💡 Pista</summary>
+                            <p>Pide la temperatura en Celsius, aplica la fórmula y muestra el resultado con
+                                <code>print()</code>.</p>
+                        </details>
+                        <button class="btn btn-secondary" onclick="toggleSolution(3)">
+                            <span>🔓</span> Ver Solución
+                        </button>
+                    </div>
+
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <span class="exercise-badge">Ejercicio 4</span>
+                            <span class="exercise-difficulty medium">Medio</span>
+                        </div>
+                        <h3>Calculadora de Área</h3>
+                        <p>Calcula el área de un círculo dado su radio. Fórmula: A = π × r²</p>
+                        <details class="exercise-hint">
+                            <summary>💡 Pista</summary>
+                            <p>Usa <code>3.14159</code> como valor de π. Recuerda que <code>**</code> es el operador de
+                                potencia.</p>
+                        </details>
+                        <button class="btn btn-secondary" onclick="toggleSolution(4)">
+                            <span>🔓</span> Ver Solución
+                        </button>
+                    </div>
+
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <span class="exercise-badge">Ejercicio 5</span>
+                            <span class="exercise-difficulty hard">Difícil</span>
+                        </div>
+                        <h3>Calculadora de Propina</h3>
+                        <p>Calcula la propina y el total a pagar en un restaurante. Pide el monto de la cuenta y el
+                            porcentaje de propina deseado.</p>
+                        <details class="exercise-hint">
+                            <summary>💡 Pista</summary>
+                            <p>Propina = cuenta × (porcentaje / 100). Total = cuenta + propina.</p>
+                        </details>
+                        <button class="btn btn-secondary" onclick="toggleSolution(5)">
+                            <span>🔓</span> Ver Solución
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Steps Section -->
+        <section class="section section-next">
+            <div class="container">
+                <div class="next-steps-card">
+                    <h2>🎉 ¡Felicitaciones!</h2>
+                    <p>Has completado los fundamentos de Python. Estás listo para el siguiente paso.</p>
+                    <div class="next-actions">
+                        <button class="btn btn-primary btn-large">
+                            <span>➡️</span> Día 2: Control de Flujo
+                        </button>
+                        <button class="btn btn-outline btn-large" onclick="window.print()">
+                            <span>📄</span> Descargar PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🐍 Curso Python</h3>
+                    <p>Aprende programación desde cero con el lenguaje más popular del mundo.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="https://docs.python.org/es/3/" target="_blank">Documentación Python</a></li>
+                        <li><a href="https://www.python.org/" target="_blank">Python.org</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Progreso</h4>
+                    <div class="footer-progress">
+                        <div class="progress-circle">
+                            <span id="footerProgress">0%</span>
+                        </div>
+                        <p>Día 1 completado</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Hecho con ❤️ para aprender Python • 2024</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modalContainer"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
